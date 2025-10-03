@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HIT FIT — Premium Activewear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#ff6b6b;
+      --accent-2:#5eead4;
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1180px;
+      --radius:12px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, Arial, sans-serif;
+      background: linear-gradient(180deg, #071025 0%, #07141f 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding-bottom:60px;
+    }
+
+    /* Container */
+    .wrap{max-width:var(--max-width);margin:28px auto;padding:0 20px}
+
+    /* Header / Nav */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      display:grid;place-items:center;font-weight:800;
+      background:linear-gradient(90deg,var(--accent),#ff998e);
+      box-shadow:0 6px 18px rgba(0,0,0,0.5);
+      color:#071022;font-size:18px;
+    }
+    .brand h1{margin:0;font-size:18px;letter-spacing:0.6px}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+
+    /* Search */
+    .search{
+      display:flex;align-items:center;background:var(--glass);padding:10px;border-radius:999px;
+      gap:8px;flex:1;max-width:520px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .search input{
+      background:transparent;border:0;outline:none;color:inherit;font-size:14px;width:100%;
+    }
+
+    /* Main layout */
+    .main{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+    /* Sidebar filters */
+    aside.filters{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+      height:fit-content;
+    }
+    .filters h3{margin:0 0 12px 0;font-size:15px}
+    .filter-group{margin-bottom:14px}
+    .filter-group label{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px}
+
+    /* Hero */
+    .hero{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:18px;margin-bottom:18px;
+    }
+    .hero-left{max-width:640px}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(94,234,212,0.08);color:var(--accent-2);font-weight:600;margin-bottom:10px}
+    .hero h2{margin:6px 0 12px 0;font-size:28px;line-height:1.05}
+    .hero p{color:var(--muted);margin:0 0 16px 0}
+    .cta{display:inline-flex;gap:10px;align-items:center;padding:12px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff998e);color:#071022;font-weight:700;border:none;cursor:pointer}
+
+    /* Product grid */
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .product{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .product .img{
+      height:220px;border-radius:10px;overflow:hidden;background:#0b1320;display:grid;place-items:center;
+    }
+    .product img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .meta .title{font-weight:700}
+    .price{font-weight:800}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02)}
+    .actions{display:flex;gap:8px;margin-top:auto}
+    .btn{padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ff998e);color:#071022}
+
+    /* Cart sidebar */
+    .cart-btn{
+      position:relative;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);cursor:pointer;
+    }
+    .cart-count{position:absolute;top:-6px;right:-6px;background:var(--accent-2);color:#072022;padding:6px;border-radius:50%;font-weight:800;font-size:12px}
+
+    .cart-drawer{
+      position:fixed;right:18px;top:18px;width:360px;max-width:90vw;height:80vh;background:linear-gradient(180deg,#07121b,#05121a);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 50px rgba(2,6,23,0.7);
+      transform:translateY(-12px);transition:all .18s ease;display:flex;flex-direction:column;gap:10px;
+      z-index:60;
+    }
+    .cart-drawer.hidden{display:none}
+    .cart-items{overflow:auto;flex:1;padding-right:6px}
+    .cart-item{display:flex;gap:8px;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);align-items:center}
+    .cart-item img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+    .cart-item .title{font-weight:700}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+    /* Checkout modal */
+    .modal{
+      position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(2,6,23,0.6);display:grid;place-items:center;padding:20px;z-index:80;
+    }
+    .modal .panel{background:linear-gradient(180deg,#07131b,#05121a);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);width:680px;max-width:100%}
+    .form-row{display:flex;gap:8px}
+    .form-row input, .form-row select, textarea{
+      flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;
+    }
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px 0;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .main{grid-template-columns:1fr;gap:12px}
+      .products-grid{grid-template-columns:repeat(2,1fr)}
+      .cart-drawer{right:12px;top:auto;bottom:12px;width:92vw;height:60vh}
+    }
+    @media (max-width:560px){
+      .products-grid{grid-template-columns:1fr}
+      .hero h2{font-size:20px}
+      .logo{width:48px;height:48px;font-size:16px}
+      header{flex-direction:column;align-items:stretch;gap:12px}
+      .search{max-width:none}
+      .kicker{font-size:12px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">HF</div>
+        <div>
+          <h1>HIT FIT</h1>
+          <div style="color:var(--muted);font-size:13px">Performance wear • Ready to move</div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;padding:6px">
+        <label class="search" role="search" aria-label="Search products">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="searchInput" type="search" placeholder="Search items, e.g. 'running shorts' or 'hoodie'">
+          <select id="sortSelect" title="Sort" style="background:transparent;color:inherit;border:0;outline:none;font-weight:600">
+            <option value="relevance">Relevance</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartToggle" aria-expanded="false" aria-controls="cartDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cart-count" id="cartCount" aria-hidden="true">0</div>
+        </button>
+        <a href="login.html" class="btn btn-outline">Sign in</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+    </header>
+
+    <main class="main" role="main">
+      <aside class="filters" aria-label="Filters">
+        <h3>Filter</h3>
+        <div class="filter-group">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Category</strong>
+            <button id="resetFilters" style="background:transparent;border:0;color:var(--muted);cursor:pointer">Reset</button>
+          </div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+            <label><input type="checkbox" class="category" value="Men"> <span class="chip">Men</span></label>
+            <label><input type="checkbox" class="category" value="Women"> <span class="chip">Women</span></label>
+            <label><input type="checkbox" class="category" value="Unisex"> <span class="chip">Unisex</span></label>
+            <label><input type="checkbox" class="category" value="Accessories"> <span class="chip">Accessories</span></label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Price</h3>
+          <div style="display:flex;gap:8px">
+            <input id="minPrice" type="number" placeholder="Min" style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit">
+            <input id="maxPrice" type="number" placeholder="Max" style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit">
+          </div>
+          <button id="applyPrice" class="btn btn-outline" style="margin-top:8px">Apply</button>
+        </div>
+
+        <div class="filter-group">
+          <h3>Popular tags</h3>
+          <div class="tags">
+            <button class="tag" data-tag="Running">Running</button>
+            <button class="tag" data-tag="Gym">Gym</button>
+            <button class="tag" data-tag="Lifestyle">Lifestyle</button>
+            <button class="tag" data-tag="Eco">Eco</button>
+            <button class="tag" data-tag="Sale">Sale</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:13px">
+          <strong>Free shipping</strong> on orders over ₹2,000 • 30-day returns
+        </div>
+      </aside>
+
+      <section aria-label="Products">
+        <div class="hero">
+          <div class="hero-left">
+            <div class="kicker">NEW ARRIVALS</div>
+            <h2>Move freely. Look sharp. Hit Fit performance essentials.</h2>
+            <p>Performance fabrics, sustainable picks, and everyday silhouettes designed for training and life in motion.</p>
+            <div style="display:flex;gap:10px">
+              <button class="cta" id="shopNow">Shop now</button>
+              <button class="btn btn-outline" onclick="scrollToProducts()">View collection</button>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;justify-content:flex-end">
+            <img src="https://images.unsplash.com/photo-1520975912100-9f4f5e1f85c4?q=80&w=700&auto=format&fit=crop" alt="Athlete wearing HIT FIT" style="width:340px;height:240px;object-fit:cover;border-radius:12px;box-shadow:0 12px 28px rgba(3,8,21,0.6)">
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0">Products</h3>
+          <div style="color:var(--muted);font-size:13px">Showing <span id="resultsCount">0</span> items</div>
+        </div>
+
+        <div id="products" class="products-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> HIT FIT • Crafted for movement — contact@hitfit.example
+    </footer>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="cart-drawer hidden" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Your cart</strong>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-outline" id="clearCart">Clear</button>
+        <button id="closeCart" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items inserted here -->
+    </div>
+
+    <div class="cart-footer">
+      <div>
+        <div style="color:var(--muted);font-size:13px">Subtotal</div>
+        <div style="font-size:18px;font-weight:800" id="cartSubtotal">₹0</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="checkoutBtn" class="btn btn-primary">Checkout</button>
+        <button id="continueShopping" class="btn btn-outline">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal" style="display:none" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">Checkout</h3>
+        <button id="closeCheckout" class="btn btn-outline">Close</button>
+      </div>
+
+      <form id="checkoutForm" style="display:flex;flex-direction:column;gap:12px">
+        <div class="form-row">
+          <input id="inputName" required placeholder="Full name" aria-label="Full name">
+          <input id="inputEmail" type="email" required placeholder="Email" aria-label="Email">
+        </div>
+        <div class="form-row">
+          <input id="inputAddress" required placeholder="Address" aria-label="Address">
+          <input id="inputCity" required placeholder="City" aria-label="City">
+        </div>
+        <div class="form-row">
+          <input id="inputPostal" required placeholder="Postal code" aria-label="Postal code">
+          <select id="inputCountry" required>
+            <option value="">Country</option>
+            <option>India</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="terms" type="checkbox" required>
+          <label for="terms" style="color:var(--muted)">I agree to the terms and HIT FIT return policy.</label>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" id="cancelCheckout" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Place order — ₹<span id="checkoutTotal">0</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* Sample product data — replace or extend with your own */
+    const PRODUCTS = [
+      {id:1,title:"AeroRun Lightweight Tee",price:899, category:"Men", tags:["Running","Gym"], img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=900&auto=format&fit=crop", new:true},
+      {id:2,title:"Velocity Leggings",price:1299, category:"Women", tags:["Gym","Lifestyle"], img:"https://images.unsplash.com/photo-1520975912100-9f4f5e1f85c4?q=80&w=900&auto=format&fit=crop", new:true},
+      {id:3,title:"Comfy Hoodie",price:1599, category:"Unisex", tags:["Lifestyle"], img:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=900&auto=format&fit=crop"},
+      {id:4,title:"Performance Shorts",price:749, category:"Men", tags:["Running","Sale"], img:"https://images.unsplash.com/photo-1520975661105-2cd4554c8cbd?q=80&w=900&auto=format&fit=crop"},
+      {id:5,title:"Eco Sports Cap",price:399, category:"Accessories", tags:["Eco"], img:"https://images.unsplash.com/photo-1519802772250-0d42c2f2d9b9?q=80&w=900&auto=format&fit=crop"},
+      {id:6,title:"Training Jacket",price:2299, category:"Women", tags:["Gym","New"], img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=900&auto=format&fit=crop"},
+      {id:7,title:"Compression Socks (3-pack)",price:499, category:"Unisex", tags:["Gym","Running"], img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=900&auto=format&fit=crop"},
+      {id:8,title:"Everyday Joggers",price:1399, category:"Men", tags:["Lifestyle"], img:"https://images.unsplash.com/photo-1542827638-88b53b9d1d15?q=80&w=900&auto=format&fit=crop"}
+    ];
+
+    const currency = n => '₹' + Number(n).toLocaleString('en-IN');
+
+    // state
+    let cart = JSON.parse(localStorage.getItem('hitfit_cart') || '[]');
+
+    // DOM refs
+    const productsEl = document.getElementById('products');
+    const resultsCount = document.getElementById('resultsCount');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartSubtotalEl = document.getElementById('cartSubtotal');
+    const cartToggle = document.getElementById('cartToggle');
+    const clearCartBtn = document.getElementById('clearCart');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const checkoutModal = document.getElementById('checkoutModal');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const checkoutTotal = document.getElementById('checkoutTotal');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const yearSpan = document.getElementById('year');
+    const resetFilters = document.getElementById('resetFilters');
+
+    yearSpan.textContent = new Date().getFullYear();
+
+    // Utilities
+    function saveCart(){
+      localStorage.setItem('hitfit_cart', JSON.stringify(cart));
+    }
+    function cartQty(){
+      return cart.reduce((s,i)=>s+i.qty,0);
+    }
+    function cartSubtotal(){
+      return cart.reduce((s,i)=>s + i.qty * i.price,0);
+    }
+
+    // Render products with filters/sort/search
+    function renderProducts(){
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedCats = Array.from(document.querySelectorAll('.category:checked')).map(n=>n.value);
+      const tagBtns = Array.from(document.querySelectorAll('.tag[data-tag].active')).map(b=>b.dataset.tag);
+      const minP = Number(document.getElementById('minPrice').value || 0);
+      const maxP = Number(document.getElementById('maxPrice').value || 9999999);
+      const sort = sortSelect.value;
+
+      let list = PRODUCTS.filter(p=>{
+        if(selectedCats.length && !selectedCats.includes(p.category)) return false;
+        if(tagBtns.length && !tagBtns.every(t=>p.tags.includes(t))) return false;
+        if(p.price < minP || p.price > maxP) return false;
+        if(query){
+          const hay = (p.title + ' ' + p.tags.join(' ') + ' ' + (p.category||'')).toLowerCase();
+          if(!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+      if(sort==='newest') list.sort((a,b)=> (b.new?1:0) - (a.new?1:0));
+
+      resultsCount.textContent = list.length;
+      productsEl.innerHTML = list.map(p=>productCardHTML(p)).join('');
+    }
+
+    function productCardHTML(p){
+      return `
+      <article class="product" aria-labelledby="p${p.id}-title">
+        <div class="img">
+          <img src="${p.img}" alt="${escapeHtml(p.title)}">
+        </div>
+        <div class="meta">
+          <div>
+            <div id="p${p.id}-title" class="title">${escapeHtml(p.title)}</div>
+            <div style="color:var(--muted);font-size:13px">${p.category}</div>
+          </div>
+          <div class="price">${currency(p.price)}</div>
+        </div>
+        <div class="tags" aria-hidden="true">
+          ${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" onclick="viewDetails(${p.id})">View</button>
+          <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to cart</button>
+        </div>
+      </article>
+      `;
+    }
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+    // Cart functions
+    function addToCart(productId, qty=1){
+      const product = PRODUCTS.find(p=>p.id===productId);
+      if(!product) return;
+      const found = cart.find(i=>i.id===productId);
+      if(found) found.qty += qty;
+      else cart.push({id:product.id,title:product.title,price:product.price,img:product.img,qty});
+      saveCart();
+      updateCartUI();
+      openCart();
+    }
+
+    function removeFromCart(id){
+      cart = cart.filter(i=>i.id!==id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function changeQty(id, delta){
+      const item = cart.find(i=>i.id===id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty < 1) removeFromCart(id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function clearCart(){
+      cart = [];
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI(){
+      cartCountEl.textContent = cartQty();
+      cartSubtotalEl.textContent = currency(cartSubtotal());
+      checkoutTotal.textContent = cartSubtotal();
+      if(cart.length===0){
+        cartItemsEl.innerHTML = '<div style="color:var(--muted);padding:10px">Your cart is empty — add something you love.</div>';
+      } else {
+        cartItemsEl.innerHTML = cart.map(item=>`
+          <div class="cart-item" data-id="${item.id}">
+            <img src="${item.img}" alt="${escapeHtml(item.title)}">
+            <div style="flex:1">
+              <div class="title">${escapeHtml(item.title)}</div>
+              <div style="color:var(--muted);font-size:13px">${currency(item.price)} • Qty: ${item.qty}</div>
+              <div style="margin-top:8px;display:flex;gap:6px">
+                <button class="btn btn-outline" onclick="changeQty(${item.id}, -1)">-</button>
+                <button class="btn btn-outline" onclick="changeQty(${item.id}, 1)">+</button>
+                <button class="btn btn-outline" onclick="removeFromCart(${item.id})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openCart(){
+      cartDrawer.classList.remove('hidden');
+      cartToggle.setAttribute('aria-expanded','true');
+    }
+    function closeCart(){
+      cartDrawer.classList.add('hidden');
+      cartToggle.setAttribute('aria-expanded','false');
+    }
+
+    // Product details (placeholder)
+    function viewDetails(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      alert(p.title + '\\n\\nPrice: ' + currency(p.price) + '\\n\\nReplace this with a product detail modal or product page.');
+    }
+
+    // Checkout
+    function openCheckout(){
+      if(cart.length===0){ alert('Your cart is empty. Add items to checkout.'); return; }
+      checkoutModal.style.display = 'grid';
+      checkoutTotal.textContent = cartSubtotal();
+    }
+    function closeCheckout(){
+      checkoutModal.style.display = 'none';
+    }
+
+    // Events
+    cartToggle.addEventListener('click', ()=> {
+      if(cartDrawer.classList.contains('hidden')) openCart(); else closeCart();
+    });
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    document.getElementById('continueShopping').addEventListener('click', closeCart);
+    clearCartBtn.addEventListener('click', ()=>{ if(confirm('Clear cart?')) clearCart(); });
+
+    checkoutBtn.addEventListener('click', ()=>{ openCheckout(); });
+    document.getElementById('closeCheckout').addEventListener('click', closeCheckout);
+    document.getElementById('cancelCheckout').addEventListener('click', closeCheckout);
+
+    checkoutForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // Minimal validation handled by required attributes
+      // In real store you'd send to server & payment gateway
+      const name = document.getElementById('inputName').value;
+      alert('Thanks ' + name + '! Your order totaling ' + currency(cartSubtotal()) + ' has been placed (demo).');
+      clearCart();
+      closeCheckout();
+    });
+
+    // Search & filters
+    document.getElementById('shopNow').addEventListener('click', ()=>{ document.querySelector('#products').scrollIntoView({behavior:'smooth'}); });
+
+    searchInput.addEventListener('input', debounce(renderProducts, 220));
+    sortSelect.addEventListener('change', renderProducts);
+
+    // tag buttons
+    document.querySelectorAll('.tag[data-tag]').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        btn.classList.toggle('active');
+        btn.style.outline = btn.classList.contains('active') ? '2px solid rgba(255,255,255,0.06)' : 'none';
+        renderProducts();
+      });
+    });
+
+    // category checkboxes
+    document.querySelectorAll('.category').forEach(c=>{
+      c.addEventListener('change', renderProducts);
+    });
+
+    // price filter
+    document.getElementById('applyPrice').addEventListener('click', renderProducts);
+    resetFilters.addEventListener('click', ()=>{
+      document.querySelectorAll('.category').forEach(c=>c.checked=false);
+      document.querySelectorAll('.tag[data-tag]').forEach(b=>{ b.classList.remove('active'); b.style.outline='none'; });
+      document.getElementById('minPrice').value=''; document.getElementById('maxPrice').value='';
+      searchInput.value='';
+      sortSelect.value='relevance';
+      renderProducts();
+    });
+
+    // utility: debounce
+    function debounce(fn, wait=200){
+      let t;
+      return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn(...args), wait); };
+    }
+
+    function scrollToProducts(){
+      document.getElementById('products').scrollIntoView({behavior:'smooth'});
+    }
+
+    // initial render
+    renderProducts();
+    updateCartUI();
+
+    // small enhancements: keyboard shortcuts
+    window.addEventListener('keyup', (e)=>{
+      if(e.key === 'c') openCart();
+      if(e.key === 'Escape') { closeCart(); closeCheckout(); }
+    });
+
+    // small accessibility improvement
+    document.getElementById('signinBtn').addEventListener('click', ()=> alert('Sign in demo — implement auth with your backend.'));
+
+    // friendly small function to sync products if you later fetch from API
+    async function fetchProductsFromAPI(){
+      // example: fetch('/api/products').then(r=>r.json()).then(data=>{ PRODUCTS.splice(0,PRODUCTS.length,...data); renderProducts(); })
+      // Not used here, but placeholder for future integration.
+    }
+
+    // expose a few functions for debugging or integration
+    window.HITFIT = { addToCart, viewDetails, PRODUCTS, cart };
+
+  </script>
+</body>
+</html>
+<a href="login.html" class="btn btn-outline" id="signinBtn">Sign in</a>
+<a href="register.html" class="btn btn-primary" id="registerBtn">Register</a>
+<script>
+  // Check if user is logged in
+  if(localStorage.getItem("isLoggedIn") === "true"){
+    document.getElementById("signinBtn").style.display = "none";
+    document.getElementById("registerBtn").style.display = "none";
+  }
+</script>
